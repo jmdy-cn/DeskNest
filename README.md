@@ -17,7 +17,13 @@ A *fence* is a movable, resizable desktop window. Each fence has a root director
 
 **A mapped fence points at real files.** Dropping into either kind of fence can move files after confirmation. Removing a fence preserves its files. See [storage and recovery](docs/USER_GUIDE.md#storage-and-recovery) before deleting application data.
 
-## Try it
+## Download for Windows
+
+Open [GitHub Releases](https://github.com/jmdy-cn/DeskNest/releases) and choose the x64 installer or the ZIP. Preview builds are unsigned. Compare the SHA-256 with the release checksums before use. The installer adds a Start menu shortcut for the current account. For the ZIP, extract the entire archive before launching `DeskNest.exe`. Both use the same default profile. Quit any running copy from the tray first.
+
+See [installation and removal](docs/USER_GUIDE.md#installation-and-removal) for prerequisites, updates and data retention.
+
+## Build from source
 
 Use a Windows x64 machine with Visual Studio C++ Build Tools, the Windows SDK and [Rust stable MSVC](https://rustup.rs/). From PowerShell, run
 

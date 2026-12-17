@@ -1,8 +1,17 @@
 # Using DeskNest
 
-[Project home](../README.md) · [Testing](../TESTING.md)
+[Project home](https://github.com/jmdy-cn/DeskNest) · [Testing](https://github.com/jmdy-cn/DeskNest/blob/main/TESTING.md)
 
 The UI is currently in Simplified Chinese. This guide pairs common labels with their English meanings.
+
+## Installation and removal
+
+Use an up-to-date x64 Windows 10 or 11 system. If Windows reports a missing `VCRUNTIME140.dll`, install the [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) from Microsoft.
+
+- **Installer** — Run the setup EXE. DeskNest installs to `%LOCALAPPDATA%\Programs\DeskNest` for your account and adds a Start menu shortcut. It leaves startup preferences unchanged.
+- **ZIP** — Extract all files to a fresh folder and run `DeskNest.exe`. The ZIP skips installation. The default data location is shared with the installed copy.
+- **Switch or update** — Quit from the tray first. For this preview, uninstall the previous installed version before running setup. Setup refuses to replace an existing directory or shortcut. Preserve any unexpected files. After moving between copies, review the startup path in settings.
+- **Uninstall** — Quit DeskNest and use Windows Settings → Apps to uninstall. The uninstaller removes its own program files and a matching sign-in command. Layouts, ordinary storage, mapped directories and other files remain. For a ZIP copy, turn off its sign-in option before removing its program files.
 
 ## Your first fence
 

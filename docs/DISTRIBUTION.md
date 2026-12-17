@@ -21,9 +21,22 @@ The script uses [a separate release build](../tools/release_build.py) under `tar
 
 The script generates `dist/THIRD-PARTY.txt` and prints the SHA-256 of `dist/DeskNest-<version>-win-x64.zip`. Extract the archive into a fresh directory to verify it. Choose a disposable Windows account or [an isolated profile](../CONTRIBUTING.md#run-in-isolation) for startup checks.
 
+### Windows installer
+
+Use [NSIS 3.13](https://nsis.sourceforge.io/) with the zlib compressor. Pass the path to `makensis.exe` with `-MakeNSIS` if it is outside PATH. Run the following after generating the portable ZIP.
+
+~~~powershell
+.\tools\test-installer.ps1
+.\tools\installer.ps1
+~~~
+
+The [test](../tools/test-installer.ps1) uses a unique per-user folder, shortcut, uninstall registration and a private key in place of the real Run key. It installs and uninstalls the test build twice. The [production script](../tools/installer.ps1) packages only the executable, license, notices and user guide from the ZIP and writes `dist/SHA256SUMS.txt` for both artifacts. Keep the [NSIS script](../tools/DeskNest.nsi) free of recursive deletes. The profile and program directories must remain separate.
+
+### Preflight
+
 Before distributing a binary, review these points.
 
 1. Confirm the version and lockfile. Check added or changed crates, bundled artwork and build inputs. [The notices generator](../tools/notices.py) uses Windows Cargo metadata, which includes build dependencies and can include optional packages. Its inventory is a review aid.
 2. Review package-specific fallbacks. Taffy's MIT notice is [kept in the repository](../notices/taffy.txt). Rust i18n helper crates use the parent distribution's license. SeaHash attribution uses its manifest authors. For crates offering Apache-2.0 without a bundled license file, the standard text comes from the project license.
-3. Verify that the package includes `DeskNest.exe`, `LICENSE`, `THIRD-PARTY.txt` and the linked user documentation. Exclude local layouts, logs, fixtures, research material and personal paths. Check embedded paths in binaries separately before public distribution.
+3. Verify that the portable archive includes `DeskNest.exe`, `LICENSE`, `THIRD-PARTY.txt` and the linked user documentation. Exclude local layouts, logs, fixtures, research material and personal paths. Check embedded paths in binaries separately before public distribution.
 4. State which tests ran, identify preview limitations and report the archive hash. The packaging script does not sign, upload or install anything.
