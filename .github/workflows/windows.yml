@@ -1,0 +1,44 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Prepare Rust MSVC
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy
+          rustup default stable-x86_64-pc-windows-msvc
+          rustc -Vv
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --locked --release --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --locked --release
+      - name: Build the executable
+        run: cargo build --locked --release
+      - name: Collect dependency notices
+        run: python -X utf8 tools/notices.py
+      - name: Check a separate path-remapped distribution build
+        if: github.event_name == 'workflow_dispatch'
+        run: .\tools\package.ps1

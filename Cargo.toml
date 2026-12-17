@@ -1,0 +1,34 @@
+[package]
+name = "desknest"
+version = "0.1.5"
+edition = "2024"
+description = "A native Windows desktop organizer with folder mapping and local storage"
+license = "Apache-2.0"
+repository = "https://github.com/jmdy-cn/DeskNest"
+readme = "README.md"
+publish = false
+
+[dependencies]
+windows-registry = '0.6'
+gpui-kit = { version = "=1.0.0", default-features = false, features = ["gpui-pre", "component", "assets"] }
+serde = {version="1", features=["derive"]}
+serde_json = "1"
+anyhow = "1"
+raw-window-handle = "0.6"
+async-channel = "2"
+image = {version="0.25",default-features=false}
+windows = {version="0.62", features=[
+"Win32_Foundation","Win32_Graphics_Gdi","Win32_Graphics_Dwm","Win32_Storage_FileSystem",
+"Win32_System_Com","Win32_System_Threading","Win32_System_DataExchange","Win32_System_LibraryLoader","Win32_System_Registry","Win32_Security",
+"Win32_UI_Shell","Win32_UI_Shell_Common","Win32_UI_WindowsAndMessaging","Win32_UI_HiDpi","Win32_UI_Accessibility","Win32_UI_Controls","Win32_UI_Input_KeyboardAndMouse"
+]}
+
+[profile.dev]
+debug=0
+
+[profile.release]
+opt-level=2
+strip=true
+
+[build-dependencies]
+embed-resource = '3'

@@ -1,0 +1,31 @@
+/target/
+/dist/
+
+# Local profiles, application data and diagnostics
+layout.json
+layout.bak
+layout.tmp
+crash.log
+/Storage/
+*.dmp
+*.log
+*.pdb
+*.exe
+*.exe.bak
+*.zip
+
+# Local tooling and credentials
+/.idea/
+/.vs/
+/.vscode/
+/.codex/
+/.cargo/credentials*
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.p12
+__pycache__/
+Thumbs.db
+Desktop.ini
